@@ -1,0 +1,34 @@
+import pandas as pd
+import numpy as np
+
+# Reproducible random values
+np.random.seed(42)
+
+# Generate 50 rows
+rows = 50
+
+aircon_hours = np.random.randint(1, 13, rows)  # hours/day
+household_members = np.random.randint(1, 8, rows)  # persons
+appliance_usage = np.random.randint(150, 800, rows)  # kWh
+
+# Formula for dependent variable
+electricity_bill = (
+    aircon_hours * 350 +
+    household_members * 250 +
+    appliance_usage * 6 +
+    np.random.randint(-1000, 1000, rows)
+)
+
+# Create dataframe
+df = pd.DataFrame({
+    'Aircon_Hours_per_Day': aircon_hours,
+    'Household_Members': household_members,
+    'Appliance_Usage_kWh': appliance_usage,
+    'Monthly_Electricity_Bill_PHP': electricity_bill
+})
+
+# Save CSV
+df.to_csv('electricity_bill_dataset.csv', index=False)
+
+# Show dataset
+df.head()
